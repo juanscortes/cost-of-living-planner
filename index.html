@@ -63,6 +63,8 @@ button:hover{background:#c2ecef}
 .track{height:20px;border-radius:10px;background:#f7ecd6;position:relative}
 .fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#27b7e6,#3fd0d8)}
 .mark{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--good)}
+.hint{font-size:12.5px;color:var(--muted)}
+.flag{align-self:flex-start;font:700 13px var(--body);color:#8a5a00;background:#fff1c9;border-radius:999px;padding:5px 14px}
 .note{font-size:14px;color:var(--muted);margin:0;max-width:75ch}
 footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--muted);font-size:14px}
 @media (max-width:860px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.palm{width:96px;height:96px}}
@@ -98,7 +100,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;co
     <h2>Your numbers</h2>
     <div class="fields">
       <div class="f"><label for="currency">Currency</label><select id="currency"></select></div>
-      <div class="f"><label for="rate" id="ratelab">Exchange rate</label><input class="num" id="rate" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="f"><label for="rate" id="ratelab">Exchange rate</label><input class="num" id="rate" type="text" inputmode="decimal" autocomplete="off"><span class="hint" id="ratehint"></span></div>
       <div class="f"><label for="income" id="incomelab">Monthly income</label><input class="num" id="income" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
       <div class="f"><label for="savings" id="savingslab">Savings set aside</label><input class="num" id="savings" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
       <div class="f"><label for="household">Household</label><select id="household"><option value="single">One person</option><option value="couple">Couple</option></select></div>
@@ -106,6 +108,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;co
     </div>
   </section>
 
+  <div class="flag">Prices and exchange rates are built-in estimates. Change any number to match your own.</div>
   <div class="cols" id="cols"></div>
 
   <section class="card">
@@ -218,6 +221,7 @@ Object.keys(CUR).forEach(function(c){var o=el('option',{value:c,text:c+' · '+CU
 function money(){
   var c=S.currency;
   $('ratelab').textContent=c==='USD'?'Exchange rate':'1 US dollar = how many '+c;
+  $('ratehint').textContent=c==='USD'?'':(S.rates[c]?'Your own rate. Clear the box to go back to the built-in estimate.':'Built-in estimate. Type today’s rate to update it.');
   $('rate').value=rate();$('rate').disabled=c==='USD';
   $('incomelab').textContent='Monthly income ('+c+')';
   $('savingslab').textContent='Savings set aside ('+c+')';
