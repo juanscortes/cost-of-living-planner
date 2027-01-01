@@ -65,6 +65,9 @@ button:hover{background:#c2ecef}
 .mark{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--good)}
 .hint{font-size:12.5px;color:var(--muted)}
 .flag{align-self:flex-start;font:700 13px var(--body);color:#8a5a00;background:#fff1c9;border-radius:999px;padding:5px 14px}
+.how{gap:8px}
+.how summary{font:600 18px var(--display);color:var(--accent);cursor:pointer}
+.how ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px;max-width:70ch}
 .note{font-size:14px;color:var(--muted);margin:0;max-width:75ch}
 footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--muted);font-size:14px}
 @media (max-width:860px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.palm{width:96px;height:96px}}
@@ -96,6 +99,18 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;co
 </header>
 <div class="wrap">
 
+  <details class="card how">
+    <summary>How to use this planner</summary>
+    <ol>
+      <li>Choose your currency, then enter your monthly income and any savings.</li>
+      <li>Pick one person or a couple, and the lifestyle that sounds like you.</li>
+      <li>Choose up to three places to compare. Use "Where I live now" to compare with home.</li>
+      <li>Change any cost to match your own plans. Reset puts a place back to its starting numbers.</li>
+      <li>Read the totals: what each place costs per month and per year, and what is left over or short.</li>
+    </ol>
+    <p class="note"><strong>About the numbers.</strong> Every price is a built-in estimate for a mid-range life, not a quote. Exchange rates are built-in estimates too, last checked 1 January 2027, and they do not update on their own. Look up today's rate and type it in the exchange rate box, and check real rent listings before you decide.</p>
+  </details>
+
   <section class="card">
     <h2>Your numbers</h2>
     <div class="fields">
@@ -117,7 +132,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;co
     <p class="note" id="barnote"></p>
   </section>
 
-  <p class="note">The starting figures are rough estimates for a mid-range life in each place, and the exchange rates are approximate, so check today's rate and correct it above. Prices move, and your rent and habits matter more than any average, so change any number to match real listings and your own spending. This is a planning tool, not financial advice.</p>
+  <p class="note">The starting figures are rough estimates for a mid-range life in each place, and the exchange rates are built-in estimates last checked 1 January 2027, so check today's rate and correct it above. Prices move, and your rent and habits matter more than any average, so change any number to match real listings and your own spending. This is a planning tool, not financial advice.</p>
   <footer><span>Your entries stay in this browser on this device.</span><span>© Long Game Media</span></footer>
 </div>
 
@@ -145,11 +160,11 @@ var PLACES={
 var STYLE={lean:.75,comfortable:1,upscale:1.6};
 // A couple shares rent and bills, and doubles most of the rest.
 var COUPLE=[1.15,1.3,1.5,1.8,1.9,1.6,2,1.8,2,1.7];
-// Approximate units per 1 US dollar. Viewers can correct the rate on the page.
-var CUR={USD:['US dollar','$',1],EUR:['Euro','€',0.92],GBP:['British pound','£',0.78],CAD:['Canadian dollar','CA$',1.38],AUD:['Australian dollar','A$',1.52],
-  SGD:['Singapore dollar','S$',1.33],JPY:['Japanese yen','¥',150],INR:['Indian rupee','₹',85],THB:['Thai baht','฿',34],VND:['Vietnamese dong','₫',25500],
-  MYR:['Malaysian ringgit','RM',4.4],IDR:['Indonesian rupiah','Rp',16300],PHP:['Philippine peso','₱',57],COP:['Colombian peso','COL$',4100],
-  MXN:['Mexican peso','MX$',18.5],GEL:['Georgian lari','₾',2.7]};
+// Approximate units per 1 US dollar, checked 1 January 2027. Viewers can correct the rate on the page.
+var CUR={USD:['US dollar','$',1],EUR:['Euro','€',0.95],GBP:['British pound','£',0.79],CAD:['Canadian dollar','CA$',1.44],AUD:['Australian dollar','A$',1.54],
+  SGD:['Singapore dollar','S$',1.3],JPY:['Japanese yen','¥',163],INR:['Indian rupee','₹',93.6],THB:['Thai baht','฿',34.1],VND:['Vietnamese dong','₫',26000],
+  MYR:['Malaysian ringgit','RM',4.18],IDR:['Indonesian rupiah','Rp',18500],PHP:['Philippine peso','₱',64.3],COP:['Colombian peso','COL$',3465],
+  MXN:['Mexican peso','MX$',20],GEL:['Georgian lari','₾',2.58]};
 var KEY='lgm-living-abroad-calc-v1';
 var S={currency:'USD',rates:{},income:'',savings:'',household:'single',style:'comfortable',picks:['pattaya','danang','lisbon'],edits:{}};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.picks)for(var k in S)if(k in saved)S[k]=saved[k]}catch(e){}
