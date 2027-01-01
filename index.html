@@ -65,6 +65,7 @@ button:hover{background:#c2ecef}
 .mark{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--good)}
 .hint{font-size:12.5px;color:var(--muted)}
 .flag{align-self:flex-start;font:700 13px var(--body);color:#8a5a00;background:#fff1c9;border-radius:999px;padding:5px 14px}
+.private{margin:0;font-size:14px;color:#14694a;background:#e3f6ec;border-radius:12px;padding:8px 12px}
 .how{gap:8px}
 .how summary{font:600 18px var(--display);color:var(--accent);cursor:pointer}
 .how ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px;max-width:70ch}
@@ -113,6 +114,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;co
 
   <section class="card">
     <h2>Your numbers</h2>
+    <p class="private"><strong>Private.</strong> Everything you type stays in your own browser on this device. Nothing is sent to us or anyone else, and nobody else can see it.</p>
     <div class="fields">
       <div class="f"><label for="currency">Currency</label><select id="currency"></select></div>
       <div class="f"><label for="rate" id="ratelab">Exchange rate</label><input class="num" id="rate" type="text" inputmode="decimal" autocomplete="off"><span class="hint" id="ratehint"></span></div>
@@ -133,7 +135,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;co
   </section>
 
   <p class="note">The starting figures are rough estimates for a mid-range life in each place, and the exchange rates are built-in estimates last checked 1 January 2027, so check today's rate and correct it above. Prices move, and your rent and habits matter more than any average, so change any number to match real listings and your own spending. This is a planning tool, not financial advice.</p>
-  <footer><span>Your entries stay in this browser on this device.</span><span>© Long Game Media</span></footer>
+  <footer><span>Your entries stay in this browser on this device. Nothing is uploaded or shared.</span><span>© Long Game Media</span></footer>
 </div>
 
 <script>
